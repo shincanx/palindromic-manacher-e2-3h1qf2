@@ -107,9 +107,8 @@ function longestPalindromeLength(line: string): number {
 
 function main(): void {
   const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
-  const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
   const names = readdirSync(inputDir).filter((name) => name.endsWith(".in")).sort();
-  mkdirSync(outputDir, { recursive: true });
+  mkdirSync(process.env.MAKEFUN_OUTPUT_DIR || "/output", { recursive: true });
   if (names.length === 0) return;
   const name = names[0];
   const id = name.slice(0, -3);
@@ -125,7 +124,7 @@ function main(): void {
     const clean = line.endsWith("\r") ? line.slice(0, -1) : line;
     return String(longestPalindromeLength(clean));
   });
-  writeFileSync(join(outputDir, `${id}.out`), answers.join("\n") + "\n", "utf8");
+  writeFileSync(join(process.env.MAKEFUN_OUTPUT_DIR || "/output", `${id}.out`), answers.join("\n") + "\n", "utf8");
 }
 
 main();
